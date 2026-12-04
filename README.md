@@ -33,11 +33,24 @@ Livestock Outbreak Radar gives para-vets and milk-collection staff a phone app, 
 ## Tech
 
 - Plain HTML, CSS and JavaScript. No build step, no backend.
-- [Leaflet](https://leafletjs.com/) 1.9.4 with OpenStreetMap tiles for the map.
+- [Leaflet](https://leafletjs.com/) 1.9.4 (bundled in `vendor/leaflet`) with OpenStreetMap tiles for the map.
 - Hosted free on GitHub Pages.
 - Mobile-first layout, Bangla labels alongside English.
 
 **Planned for the real product:** an image classifier fine-tuned on LSD cattle photos (on-device or lightweight API), geotagged reports, SMS gateway alerts, and a processor dashboard backed by a database.
+
+## AI use, tools and credits
+
+As required by rulebook section 7.2:
+
+- **AI coding help:** this mockup's HTML, CSS, JavaScript, sample data and README were drafted with Claude (Anthropic) and reviewed by the team.
+- **AI-made image:** `sample-cow.svg` is an AI-drawn illustration and is labelled on the image as "Sample illustration · not a real photo".
+- **Open-source tools:** [Leaflet](https://leafletjs.com/) 1.9.4 (BSD-2-Clause), map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL), fonts Inter and Hind Siliguri from Google Fonts (SIL Open Font License).
+- **Data:** all cases, names, phone numbers and confidence scores are made-up sample data.
+
+## License
+
+[MIT](LICENSE) © 2026 Team Alpha
 
 ## Run locally
 
