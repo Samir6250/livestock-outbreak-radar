@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livestock Outbreak Radar</title>
+<meta name="description" content="Clickable prototype: AI photo triage for lumpy skin disease in cattle and area outbreak alerts for Bangladesh. Sample data only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="proto-banner">⚠️ Prototype · sample data only · প্রোটোটাইপ, নমুনা তথ্য</div>
+
+<header class="topbar">
+  <a href="#home" class="brand"><span class="logo">🐄</span> Livestock Outbreak Radar</a>
+  <nav class="tabs">
+    <a href="#home" data-tab="home">Home</a>
+    <a href="#report" data-tab="report">Report</a>
+    <a href="#alerts" data-tab="alerts">Alerts <span class="badge">3</span></a>
+    <a href="#map" data-tab="map">Map</a>
+  </nav>
+</header>
+
+<main>
+<!-- ============ LANDING ============ -->
+<section id="home" class="screen">
+  <div class="hero">
+    <p class="eyebrow">Team Alpha · Aethermind 2026 · SDG 2.3</p>
+    <h1>Spot lumpy skin disease early.<br>Stop it before it spreads.</h1>
+    <p class="bn lead">গরুর লাম্পি স্কিন রোগ আগেভাগে শনাক্ত করুন, ছড়ানোর আগেই থামান।</p>
+    <p class="lead">A phone photo and a symptom checklist give para-vets and milk-collection staff an instant triage result. Every report feeds a live outbreak map, so dairy processors and farmers get warned when cases appear nearby.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#report">Try reporting a case →</a>
+      <a class="btn" href="#map">See the outbreak map</a>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="card">
+      <h3>The problem</h3>
+      <p>LSD hit Bangladesh's cattle hard since 2019, cutting milk yields and killing calves. Smallholders often see the nodules too late, and processors learn about outbreaks only when milk volumes drop.</p>
+    </div>
+    <div class="card">
+      <h3>Our solution</h3>
+      <p>AI photo triage in Bangla, built for low-end Android phones. Reports are geotagged by upazila and turned into area alerts within minutes.</p>
+    </div>
+    <div class="card">
+      <h3>Who pays</h3>
+      <p>Dairy processors protect their milk supply. Free 3-month pilot, then <strong>BDT 3,000 per collection area per month</strong>. Farmers use it free.</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">How it works</h2>
+  <ol class="steps">
+    <li><span>1</span><div><strong>Snap & tick</strong><p>Para-vet photographs the cow and ticks symptoms. <span class="bn">ছবি তুলুন, লক্ষণ বাছুন</span></p></div></li>
+    <li><span>2</span><div><strong>Instant triage</strong><p>Model returns "Likely LSD" with confidence and next steps.</p></div></li>
+    <li><span>3</span><div><strong>Area alert</strong><p>Nearby farmers and collection points get an SMS / app alert.</p></div></li>
+    <li><span>4</span><div><strong>Processor dashboard</strong><p>Outbreak map by upazila guides vaccination and milk routing.</p></div></li>
+  </ol>
+
+  <div class="links card">
+    <h3>Submission links</h3>
+    <ul>
+      <li>📊 Pitch deck: <a href="#" onclick="return false" class="placeholder">link coming soon</a></li>
+      <li>🎬 3-minute pitch video: <a href="#" onclick="return false" class="placeholder">link coming soon</a></li>
+      <li>💻 Source: <a href="https://github.com/Samir6250/livestock-outbreak-radar">GitHub repo</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ REPORT ============ -->
+<section id="report" class="screen">
+  <div class="phone">
+    <div class="phone-head">
+      <h2>Report a case <span class="bn">রোগ রিপোর্ট করুন</span></h2>
+      <p class="muted">Reporter: Rahim (para-vet) · Shahjadpur, Sirajganj</p>
+    </div>
+
+    <div id="report-form">
+      <label class="upload" id="upload-box">
+        <input type="file" accept="image/*" id="photo-input" hidden>
+        <div id="upload-empty">
+          <div class="cam">📷</div>
+          <strong>Take or upload a photo</strong>
+          <span class="bn">গরুর ছবি তুলুন</span>
+        </div>
+        <img id="photo-preview" alt="Cow photo preview" hidden>
+      </label>
+      <button class="link-btn" id="use-sample">No photo handy? Use a sample photo</button>
+
+      <h3 class="q">Symptoms seen <span class="bn">যে লক্ষণ দেখা যাচ্ছে</span></h3>
+      <div class="checks">
+        <label><input type="checkbox" value="nodules" checked> Skin nodules / lumps <span class="bn">চামড়ায় গুটি</span></label>
+        <label><input type="checkbox" value="fever" checked> Fever <span class="bn">জ্বর</span></label>
+        <label><input type="checkbox" value="milk"> Milk drop <span class="bn">দুধ কমে গেছে</span></label>
+        <label><input type="checkbox" value="nose"> Nasal / eye discharge <span class="bn">নাক-চোখ দিয়ে পানি</span></label>
+        <label><input type="checkbox" value="legs"> Swollen legs <span class="bn">পা ফোলা</span></label>
+        <label><input type="checkbox" value="appetite"> Not eating <span class="bn">খাচ্ছে না</span></label>
+      </div>
+
+      <div class="row2">
+        <label class="field">Animals affected <span class="bn">আক্রান্ত গরু</span>
+          <input type="number" value="1" min="1" id="count">
+        </label>
+        <label class="field">Location <span class="bn">এলাকা</span>
+          <select><option>Shahjadpur, Sirajganj</option><option>Ullapara, Sirajganj</option><option>Bera, Pabna</option><option>Santhia, Pabna</option></select>
+        </label>
+      </div>
+
+      <button class="btn primary block" id="analyze">Check now <span class="bn">পরীক্ষা করুন</span></button>
+    </div>
+
+    <div id="analyzing" hidden>
+      <div class="spinner"></div>
+      <p>Analysing photo… <span class="bn">বিশ্লেষণ চলছে…</span></p>
+    </div>
+
+    <div id="result" hidden>
+      <div class="result-card danger">
+        <p class="label">Triage result <span class="bn">ফলাফল</span></p>
+        <h3>Likely Lumpy Skin Disease</h3>
+        <p class="bn big">সম্ভাব্য লাম্পি স্কিন রোগ</p>
+        <div class="conf"><div class="bar"><div id="conf-fill"></div></div><strong id="conf-num">87%</strong></div>
+        <p class="tiny">Confidence (simulated). Not a diagnosis. Confirm with the Upazila Livestock Officer.</p>
+      </div>
+      <h3 class="q">Next steps <span class="bn">এখন যা করবেন</span></h3>
+      <ol class="next">
+        <li>Isolate the animal from the herd. <span class="bn">গরুটিকে আলাদা রাখুন</span></li>
+        <li>Control flies and mosquitoes around the shed. <span class="bn">মশা-মাছি দমন করুন</span></li>
+        <li>Call the Upazila Livestock Office (sample: 01XXX-XXXXXX). <span class="bn">উপজেলা প্রাণিসম্পদ অফিসে জানান</span></li>
+        <li>Vaccinate healthy cattle nearby (goat-pox vaccine). <span class="bn">সুস্থ গরুকে টিকা দিন</span></li>
+        <li>Do not mix this cow's milk with the collection batch.</li>
+      </ol>
+      <div class="ok-note">✅ Report sent. 214 farmers and 2 collection points within 10 km will be alerted.</div>
+      <div class="cta-row">
+        <a class="btn primary" href="#alerts">See area alerts</a>
+        <button class="btn" id="again">New report</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ALERTS ============ -->
+<section id="alerts" class="screen">
+  <div class="phone">
+    <div class="phone-head">
+      <h2>Alerts <span class="bn">সতর্কবার্তা</span></h2>
+      <p class="muted">Your area: Shahjadpur, Sirajganj · 10 km radius</p>
+    </div>
+    <div class="alert big-alert">
+      <div class="alert-icon">🔴</div>
+      <div>
+        <strong>3 LSD cases within 10 km this week</strong>
+        <p class="bn">এই সপ্তাহে ১০ কিমির মধ্যে ৩টি লাম্পি স্কিন রোগ</p>
+        <p class="tiny">Nearest: Potajia union, 4.2 km · reported 2 hours ago</p>
+        <a class="btn small" href="#map">View on map</a>
+      </div>
+    </div>
+    <div id="alert-list"></div>
+    <div class="card sms">
+      <p class="label">SMS version for feature phones</p>
+      <code>LOR ALERT: ৩টি লাম্পি স্কিন রোগ শাহজাদপুরে (১০ কিমি)। গরু আলাদা রাখুন, মশা দমন করুন। হেল্পলাইন 16358</code>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAP ============ -->
+<section id="map" class="screen">
+  <div class="dash-head">
+    <div>
+      <h2>Outbreak dashboard <span class="bn">প্রাদুর্ভাব ড্যাশবোর্ড</span></h2>
+      <p class="muted">Processor view: sample milk-shed, last 30 days</p>
+    </div>
+    <select id="range"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option></select>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><span id="k-cases">0</span><label>Suspected cases</label></div>
+    <div class="kpi"><span id="k-upz">0</span><label>Upazilas affected</label></div>
+    <div class="kpi"><span id="k-hot">0</span><label>High-risk areas</label></div>
+    <div class="kpi"><span>12</span><label>Collection points at risk</label></div>
+  </div>
+  <div class="dash">
+    <div id="leaflet-map"></div>
+    <div class="card table-card">
+      <h3>Cases by upazila</h3>
+      <table><thead><tr><th>Upazila</th><th>District</th><th>Cases</th><th>Risk</th></tr></thead><tbody id="upz-table"></tbody></table>
+      <div class="legend"><span><i class="dot high"></i>High (8+)</span><span><i class="dot med"></i>Medium (3–7)</span><span><i class="dot low"></i>Low (1–2)</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>Livestock Outbreak Radar · Team Alpha · Static prototype for Aethermind 2026 Round 1. All cases, names and numbers are sample data.</footer>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
