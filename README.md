@@ -26,9 +26,9 @@ Livestock Outbreak Radar gives para-vets and milk-collection staff a phone app, 
 | Screen | What it shows |
 |---|---|
 | **Home** | Pitch, how it works, links to the deck and video |
-| **Report** | Photo upload (or sample photo), symptom checklist in Bangla and English, simulated triage result and next steps |
-| **Alerts** | "3 LSD cases within 10 km this week", recent area alerts, SMS version for feature phones |
-| **Map** | Processor dashboard: KPIs, Leaflet/OpenStreetMap map of cases by upazila, 7/30-day filter, table by upazila |
+| **Report** | Editable reporter (name, role, district, upazila, remembered on the device), photo upload or sample, symptom checklist in Bangla and English, simulated triage result and next steps |
+| **Alerts** | Built from the reporter's area: cases within 10 km this week, nearby alerts, SMS version for feature phones |
+| **Map** | Processor dashboard: KPIs and a clickable map. Tap a district to zoom in and see its risk level, 8-week trend, vaccination coverage, collection points at risk, upazila breakdown and a suggested action. 7/30-day filter |
 
 ## Tech
 
@@ -44,8 +44,8 @@ Livestock Outbreak Radar gives para-vets and milk-collection staff a phone app, 
 As required by rulebook section 7.2:
 
 - **AI coding help:** this mockup's HTML, CSS, JavaScript, sample data and README were drafted with Claude (Anthropic) and reviewed by the team.
-- **AI-made image:** `sample-cow.svg` is an AI-drawn illustration and is labelled on the image as "Sample illustration · not a real photo".
-- **Open-source tools:** [Leaflet](https://leafletjs.com/) 1.9.4 (BSD-2-Clause), map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL), fonts Inter and Hind Siliguri from Google Fonts (SIL Open Font License).
+- **AI-made images:** `sample-cow.svg` and the SVG illustrations in `assets/` were drawn as code with AI help; `sample-cow.svg` and is labelled on the image as "Sample illustration · not a real photo".
+- **Open-source tools:** [Leaflet](https://leafletjs.com/) 1.9.4 (BSD-2-Clause), map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL), fonts Fraunces, Manrope and Hind Siliguri from Google Fonts (SIL Open Font License).
 - **Data:** all cases, names, phone numbers and confidence scores are made-up sample data.
 
 ## License
@@ -62,3 +62,6 @@ Open `index.html` in a browser, or run `python3 -m http.server` in this folder a
 - `style.css`: styles
 - `app.js`: sample data, screen switching, simulated triage, map
 - `sample-cow.svg`: illustrated sample image (not a real photo)
+- `assets/`: logo and illustrations (hand-built SVG)
+
+Design: warm earthy palette with one bold accent, Fraunces and Manrope type with Hind Siliguri for Bangla.
