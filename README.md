@@ -25,7 +25,7 @@ Livestock Outbreak Radar gives para-vets and milk-collection staff a phone app, 
 
 | Screen | What it shows |
 |---|---|
-| **Home** | Pitch, how it works, links to the deck and video |
+| **Home** | Pitch, how it works, links to the [pitch deck](https://drive.google.com/file/d/1WecypUnkAOlh2D5DTt2IX2tvsFYUdadl/view?usp=sharing) and [3-minute video](https://youtu.be/d4bClNeSjrg) |
 | **Report** | Editable reporter (name, role, district, upazila, remembered on the device), photo upload or sample, symptom checklist in Bangla and English, simulated triage result and next steps |
 | **Alerts** | Built from the reporter's area: cases within 10 km this week, nearby alerts, SMS version for feature phones |
 | **Map** | Processor dashboard: KPIs and a clickable map. Tap a district to zoom in and see its risk level, 8-week trend, vaccination coverage, collection points at risk, upazila breakdown and a suggested action. 7/30-day filter |
